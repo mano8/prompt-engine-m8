@@ -536,3 +536,22 @@ def test_dashboard_december_and_exception(monkeypatch, session, owner) -> None:
         owner,
         RangeActivityType.MONTH,
     ) == {"handled": "RuntimeError"}
+
+
+def test_dashboard_month_mid_year(monkeypatch) -> None:
+    # Pin the clock: with the real date the non-December branch goes uncovered
+    # every December (only the year-wrap branch runs), failing the 100% gate.
+    class FixedDateTime:
+        @classmethod
+        def now(cls, tz=None):
+            from datetime import datetime
+
+            return datetime(2026, 6, 15, 10, 30, tzinfo=tz)
+
+    monkeypatch.setattr(
+        "promt_engine_service.controllers.dashboard.datetime",
+        FixedDateTime,
+    )
+    start, end = DashboardController.get_range_activity(RangeActivityType.MONTH)
+    assert (start.year, start.month, start.day) == (2026, 6, 1)
+    assert (end.year, end.month, end.day) == (2026, 7, 1)
