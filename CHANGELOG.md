@@ -44,6 +44,13 @@ reported (`promt_engine_service/requirements_prod.lock`):
   `docker/build-push-action` 7.4.0, `docker/setup-buildx-action` 4.4.1,
   `docker/setup-qemu-action` 4.4.0, `anchore/sbom-action` 0.24.3.
 
+### Fixed
+
+- `tests/test_routes_and_dashboard.py`: the non-December branch of
+  `DashboardController.get_range_activity(MONTH)` was only reached through
+  the real clock, so in December the 100% coverage gate failed. A pinned
+  mid-year test now covers it in every month.
+
 ## [2.2.1] - 2026-09-20
 
 Debian patch-layer convergence — `B23-converge-patch-layer` (Wave 6) of the
