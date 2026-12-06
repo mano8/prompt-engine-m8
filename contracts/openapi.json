@@ -970,7 +970,7 @@
   },
   "info": {
     "title": "prompt-engine-m8",
-    "version": "2.2.2"
+    "version": "2.2.3"
   },
   "openapi": "3.1.0",
   "paths": {

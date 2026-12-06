@@ -21,7 +21,7 @@ ast-serialize==0.8.0
     # via mypy
 asyncpg==0.31.0
     # via -r promt_engine_service/requirements_base.txt
-auth-sdk-m8[config,events,fastapi,observability,security]==3.2.3
+auth-sdk-m8[config,events,fastapi,observability,security]==3.3.0
     # via fastapi-m8
 bandit==1.9.4
     # via -r promt_engine_service/requirements_dev.txt
@@ -57,7 +57,7 @@ fastapi==0.141.1
     # via
     #   auth-sdk-m8
     #   fastapi-m8
-fastapi-m8[db,mysql,postgres]==4.6.2
+fastapi-m8[db,mysql,postgres]==4.7.0
     # via -r promt_engine_service/requirements_base.txt
 google-auth==2.56.3
     # via -r promt_engine_service/requirements_base.txt
