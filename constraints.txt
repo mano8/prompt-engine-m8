@@ -19,7 +19,7 @@ anyio==4.14.2
     #   starlette
 asyncpg==0.31.0
     # via -r promt_engine_service/requirements_base.txt
-auth-sdk-m8[config,events,fastapi,observability,security]==3.2.0
+auth-sdk-m8[config,events,fastapi,observability,security]==3.2.3
     # via fastapi-m8
 bcrypt==5.0.0
     # via -r promt_engine_service/requirements_base.txt
@@ -45,7 +45,7 @@ fastapi==0.141.1
     # via
     #   auth-sdk-m8
     #   fastapi-m8
-fastapi-m8[db,mysql,postgres]==4.5.1
+fastapi-m8[db,mysql,postgres]==4.6.2
     # via -r promt_engine_service/requirements_base.txt
 google-auth==2.56.3
     # via -r promt_engine_service/requirements_base.txt
@@ -144,5 +144,5 @@ typing-inspection==0.4.2
     #   fastapi
     #   pydantic
     #   pydantic-settings
-uvicorn==0.52.4
+uvicorn==0.54.0
     # via -r promt_engine_service/requirements_base.txt

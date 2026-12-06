@@ -6,7 +6,7 @@ All notable changes to prompt-engine-m8 are documented here.
 
 ## [2.2.2] - unreleased
 
-Dependency and security release: the `fastapi-m8` 4.6.1 / `auth-sdk-m8` 3.2.2
+Dependency and security release: the `fastapi-m8` 4.6.2 / `auth-sdk-m8` 3.2.3
 cascade plus the image-scan fixes for the shipped lock. No route, request or
 response shape moves. `SERVICE_VERSION` moves to `2.2.2`.
 
@@ -25,11 +25,17 @@ reported (`promt_engine_service/requirements_prod.lock`):
 
 ### Changed
 
-- **`fastapi-m8` floor `>=4.5.1` → `>=4.6.1`** in
+- **`fastapi-m8` floor `>=4.5.1` → `>=4.6.2`** in
   `promt_engine_service/requirements_base.txt`; the lock moves to
-  `fastapi-m8` 4.6.1 and `auth-sdk-m8` 3.2.2, with the pins `auth-sdk-m8`
-  was released against (`python-dotenv` 1.2.4, `psycopg2-binary` 2.9.13,
-  `greenlet` 3.5.6).
+  `fastapi-m8` 4.6.2 and `auth-sdk-m8` 3.2.3, with the pins `auth-sdk-m8`
+  3.2.2 was released against (`python-dotenv` 1.2.4, `psycopg2-binary`
+  2.9.13, `greenlet` 3.5.6). (First prepared for 4.6.1 / 3.2.2; moved to
+  4.6.2 / 3.2.3, which add licence metadata and release-SBOM fixes only,
+  before this release.)
+- **`constraints.txt` and `constraints-all.txt` caught up**: they still
+  pinned `fastapi-m8` 4.5.1, `auth-sdk-m8` 3.2.0, `uvicorn` 0.52.4 and (dev)
+  `wheel` 0.47.0, below the floors. They now pin 4.6.2, 3.2.3, 0.54.0 (the
+  lock's) and 0.48.0.
 - **Lock aligned with the raised floors** (`uvicorn>=0.54.0`,
   `prometheus-client>=0.26.0` in `requirements_base.txt`, `gunicorn>=26.2.0`
   in `requirements_prod.txt`): the lock still pinned `uvicorn` 0.52.4,
@@ -37,7 +43,7 @@ reported (`promt_engine_service/requirements_prod.lock`):
   and 26.2.0. `alembic` already sat at 1.20.0.
 - The lock moved with `pip-compile --upgrade-package` for exactly the named
   packages, under Python 3.14 as its header records.
-- **`dev_prompt_engine_m8` pins `tepochtli/fa-auth-m8:2.2.4`** (was `2.2.3`).
+- **`dev_prompt_engine_m8` pins `tepochtli/fa-auth-m8:2.2.5`** (was `2.2.3`).
 - `contracts/openapi.json` regenerated: only `info.version` moves to `2.2.2`.
   The served surface is unchanged, so this is not a contract change.
 - Dev and CI: `wheel>=0.48.0`; `codecov/codecov-action` 7.1.1,
