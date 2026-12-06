@@ -43,7 +43,7 @@ reported (`promt_engine_service/requirements_prod.lock`):
   and 26.2.0. `alembic` already sat at 1.20.0.
 - The lock moved with `pip-compile --upgrade-package` for exactly the named
   packages, under Python 3.14 as its header records.
-- **`dev_prompt_engine_m8` pins `tepochtli/fa-auth-m8:2.2.5`** (was `2.2.3`).
+- **`dev_prompt_engine_m8` pins `tepochtli/fa-auth-m8:2.2.4`** (was `2.2.3`).
 - `contracts/openapi.json` regenerated: only `info.version` moves to `2.2.2`.
   The served surface is unchanged, so this is not a contract change.
 - Dev and CI: `wheel>=0.48.0`; `codecov/codecov-action` 7.1.1,
