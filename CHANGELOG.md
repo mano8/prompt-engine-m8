@@ -4,6 +4,59 @@ All notable changes to prompt-engine-m8 are documented here.
 
 ## [Unreleased]
 
+## [2.2.2] - unreleased
+
+Dependency and security release: the `fastapi-m8` 4.6.2 / `auth-sdk-m8` 3.2.3
+cascade plus the image-scan fixes for the shipped lock. No route, request or
+response shape moves. `SERVICE_VERSION` moves to `2.2.2`.
+
+### Security
+
+Fixes on the shipped set that every PR's `security` and `trivy-image` jobs
+reported (`promt_engine_service/requirements_prod.lock`):
+
+- **PyJWT `2.13.0` → `2.15.1`**: CVE-2026-102268 (critical authentication
+  bypass) and the related PyJWT advisories fixed in `2.14.0`/`2.15.0`.
+- **certifi `2026.6.17` → `2026.10.18`**: GHSA-6q48-6c7w-9gw2 /
+  PYSEC-2026-4320 (critical: bundled emSign roots with compromised
+  intermediate keys).
+- **dnspython `2.8.0` → `2.9.2`**: CVE-2026-114605 and CVE-2026-128089 (DoS).
+- **pyasn1 `0.6.4` → `0.6.5`**: CVE-2026-119194 … CVE-2026-119197 (DoS).
+
+### Changed
+
+- **`fastapi-m8` floor `>=4.5.1` → `>=4.6.2`** in
+  `promt_engine_service/requirements_base.txt`; the lock moves to
+  `fastapi-m8` 4.6.2 and `auth-sdk-m8` 3.2.3, with the pins `auth-sdk-m8`
+  3.2.2 was released against (`python-dotenv` 1.2.4, `psycopg2-binary`
+  2.9.13, `greenlet` 3.5.6). (First prepared for 4.6.1 / 3.2.2; moved to
+  4.6.2 / 3.2.3, which add licence metadata and release-SBOM fixes only,
+  before this release.)
+- **`constraints.txt` and `constraints-all.txt` caught up**: they still
+  pinned `fastapi-m8` 4.5.1, `auth-sdk-m8` 3.2.0, `uvicorn` 0.52.4 and (dev)
+  `wheel` 0.47.0, below the floors. They now pin 4.6.2, 3.2.3, 0.54.0 (the
+  lock's) and 0.48.0.
+- **Lock aligned with the raised floors** (`uvicorn>=0.54.0`,
+  `prometheus-client>=0.26.0` in `requirements_base.txt`, `gunicorn>=26.2.0`
+  in `requirements_prod.txt`): the lock still pinned `uvicorn` 0.52.4,
+  `prometheus-client` 0.25.0 and `gunicorn` 26.0.0. It now pins 0.54.0, 0.26.0
+  and 26.2.0. `alembic` already sat at 1.20.0.
+- The lock moved with `pip-compile --upgrade-package` for exactly the named
+  packages, under Python 3.14 as its header records.
+- **`dev_prompt_engine_m8` pins `tepochtli/fa-auth-m8:2.2.5`** (was `2.2.3`; 2.2.5 published and read back 2026-12-06).
+- `contracts/openapi.json` regenerated: only `info.version` moves to `2.2.2`.
+  The served surface is unchanged, so this is not a contract change.
+- Dev and CI: `wheel>=0.48.0`; `codecov/codecov-action` 7.1.1,
+  `docker/build-push-action` 7.4.0, `docker/setup-buildx-action` 4.4.1,
+  `docker/setup-qemu-action` 4.4.0, `anchore/sbom-action` 0.24.3.
+
+### Fixed
+
+- `tests/test_routes_and_dashboard.py`: the non-December branch of
+  `DashboardController.get_range_activity(MONTH)` was only reached through
+  the real clock, so in December the 100% coverage gate failed. A pinned
+  mid-year test now covers it in every month.
+
 ## [2.2.1] - 2026-09-20
 
 Debian patch-layer convergence — `B23-converge-patch-layer` (Wave 6) of the
