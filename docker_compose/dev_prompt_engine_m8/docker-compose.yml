@@ -36,7 +36,11 @@ services:
         condition: service_completed_successfully
     restart: unless-stopped
     networks:
-      - app_net
+      app_net:
+        # Fixed address: the auth service trusts X-Forwarded-For only from
+        # this peer (TRUSTED_PROXY_IPS=172.16.0.2/32 in auth.env), so no
+        # sibling container can choose its own client IP.
+        ipv4_address: 172.16.0.2
 
   m8_db:
     image: postgres:18.4-alpine
@@ -117,7 +121,7 @@ services:
     restart: unless-stopped
 
   auth_user_service:
-    image: tepochtli/fa-auth-m8:2.3.0
+    image: tepochtli/fa-auth-m8:2.4.0
     security_opt:
       - no-new-privileges:true
     cap_drop:
@@ -191,6 +195,9 @@ networks:
     ipam:
       config:
         - subnet: 172.16.0.0/16
+          # Dynamic addresses come from 172.16.1.0/24 only, so the pinned
+          # Traefik address (172.16.0.2) is never handed to another container.
+          ip_range: 172.16.1.0/24
           gateway: 172.16.0.1
   data_net:
     driver: bridge

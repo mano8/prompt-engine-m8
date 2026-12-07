@@ -4,6 +4,41 @@ All notable changes to prompt-engine-m8 are documented here.
 
 ## [Unreleased]
 
+## [2.2.4] - 2026-12-07
+
+Compose-only patch release: the `fa-auth-m8` 2.4.0 cascade. No code, route,
+request or response shape, or dependency moves; the contract stays
+`prompt-engine-m8@2.1.0`, range `>=2.1.0 <3.0.0`. `SERVICE_VERSION` moves to
+`2.2.4`.
+
+### Changed
+
+- **Compose**: `dev_prompt_engine_m8` pins `tepochtli/fa-auth-m8:2.4.0` (the
+  account-security release, published and read back 2026-12-07).
+- **`contracts/openapi.json`**: `info.version` `2.2.3` → `2.2.4`; no other
+  line moves, so the served contract is unchanged.
+
+### Security
+
+- **Every stack trusts only its own proxy.** Traefik now has the fixed address
+  `172.16.0.2` on `app_net`, every other container gets one from
+  `172.16.1.0/24` (`ip_range`), and each `auth.env` template sets
+  `TRUSTED_PROXY_IPS=172.16.0.2/32`. The auth service's default,
+  `172.16.0.0/12`, trusts every Docker bridge, so a sibling container could
+  forge `X-Forwarded-For` for a fresh per-IP login budget. An operator's real
+  `auth.env` needs the line too.
+
+### Fixed
+
+- **Env templates** (key names only): each `auth.env`, `media.env` and
+  `worker.env` template now carries every setting its service's own
+  templates document, the added ones commented at their documented value,
+  including `LOGIN_IP_RATE_LIMIT_REQUESTS`,
+  `API_KEY_INTROSPECTION_ANTIABUSE_PER_MINUTE` and the Redis TLS keys. The
+  local Google callback example uses the auth service's `/user` prefix,
+  which `fa-auth-m8` 2.4.0 requires (`GOOGLE_OAUTH_REDIRECT_URI` is mandatory
+  with Google, https outside `ENVIRONMENT=local`).
+
 ## [2.2.3] - 2026-12-06
 
 Dependency patch release: the `auth-sdk-m8` 3.3.0 / `fastapi-m8` 4.7.0
