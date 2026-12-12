@@ -4,6 +4,29 @@ All notable changes to prompt-engine-m8 are documented here.
 
 ## [Unreleased]
 
+## [2.2.5] - 2026-12-08
+
+Dependency patch release: the `fa-auth-m8` 2.5.0 cascade (OAuth). No code,
+route, request or response shape change; the contract stays
+`prompt-engine-m8@2.1.0`, range `>=2.1.0 <3.0.0`. `SERVICE_VERSION` moves to
+`2.2.5`.
+
+### Changed
+
+- **Dependencies**: `fastapi-m8` floor `>=4.8.0`; the lock, `constraints.txt` and
+  `constraints-all.txt` move narrowly to `fastapi-m8` 4.8.0 and `auth-sdk-m8`
+  3.4.0 (both published and read back 2026-12-08). Through them the token's
+  `full_name` and `avatar` are normalized (an `avatar: ""` becomes `None`)
+  and provider ids are an open set. No code change.
+- **Compose**: `dev_prompt_engine_m8` pins `tepochtli/fa-auth-m8:2.5.0` (the
+  OAuth release, published and read back 2026-12-08).
+- **`contracts/openapi.json`**: `info.version` `2.2.4` → `2.2.5`; no other
+  line moves, so the served contract is unchanged.
+- **`dev_local_prompt_m8/media.env.example`**: `SELECTED_DB` carries the
+  `media-service-m8` comment: `Postgres` or `Mariadb`, never unset, because
+  `media-service-m8` refuses MySQL at start-up (its `T36` release). The value
+  is unchanged.
+
 ## [2.2.4] - 2026-12-07
 
 Compose-only patch release: the `fa-auth-m8` 2.4.0 cascade. No code, route,
