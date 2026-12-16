@@ -4,6 +4,35 @@ All notable changes to prompt-engine-m8 are documented here.
 
 ## [Unreleased]
 
+## [2.2.6] - 2026-12-16
+
+Dependency patch release: the `fa-auth-m8` 2.5.1 repin (red-team `R20`) and
+the `auth-sdk-m8` 3.4.1 cascade. No code, route, request or response shape
+change; the contract stays `prompt-engine-m8@2.1.0`, range `>=2.1.0 <3.0.0`.
+`SERVICE_VERSION` moves to `2.2.6`.
+
+### Changed
+
+- **Dependencies**: `fastapi-m8` floor `>=4.8.1`; the lock, `constraints.txt` and
+  `constraints-all.txt` move narrowly to `fastapi-m8` 4.8.1 and `auth-sdk-m8`
+  3.4.1 (both published and read back 2026-12-15), with hashes equal to
+  PyPI's. No code change.
+- **Compose**: `dev_prompt_engine_m8` pins `tepochtli/fa-auth-m8:2.5.1` (the
+  72-byte password limit, red-team `R20`; published and read back
+  2026-12-15).
+- **`contracts/openapi.json`**: `info.version` `2.2.5` → `2.2.6`; no other
+  line moves, so the served contract is unchanged.
+
+### Security
+
+- **Settings errors**: through `auth-sdk-m8` 3.4.1, the service settings
+  inherit `hide_input_in_errors=True`, so a settings validation error never
+  prints a configured value.
+- **Compose**: the `dev_local_prompt_m8` public media router no longer
+  forwards `/media/v1/internal` (red-team `R2`, OWASP item 11.1). Media
+  worker callbacks are reachable only on the internal `api` entrypoint
+  (#69).
+
 ## [2.2.5] - 2026-12-08
 
 Dependency patch release: the `fa-auth-m8` 2.5.0 cascade (OAuth). No code,
