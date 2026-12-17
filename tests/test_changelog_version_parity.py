@@ -80,23 +80,63 @@ def test_changelog_headings_are_unique() -> None:
     )
 
 
-def test_unreleased_section_is_empty_after_a_fold() -> None:
-    """`C18` opens a fresh, empty `[Unreleased]` when it folds into a release.
+def _section(text: str, matches: list[re.Match[str]], heading: re.Match[str]) -> str:
+    """The text between `heading` and the next `## [...]` heading (or EOF)."""
+    later = [m for m in matches if m.start() > heading.start()]
+    end = later[0].start() if later else len(text)
+    return text[heading.end() : end]
 
-    Not a general rule (mid-wave `[Unreleased]` content is normal) — this
-    fixture is post-fold, so its `[Unreleased]` section must be genuinely
-    empty, not merely present, or the fold left something stranded.
+
+def _entries(section: str) -> set[str]:
+    """Each top-level `- ` bullet with its continuation lines, whitespace-normalised.
+
+    Whole entries, not single lines, so a short wrapped line such as
+    "No code change." never matches by accident.
     """
+    entries: list[list[str]] = []
+    current: list[str] | None = None
+    for line in section.splitlines():
+        if line.startswith("- "):
+            current = [line]
+            entries.append(current)
+        elif current is not None and line.startswith(" ") and line.strip():
+            current.append(line)
+        else:
+            current = None
+    return {" ".join(" ".join(e).split()) for e in entries}
+
+
+def test_unreleased_heads_the_changelog() -> None:
+    """`C18` keeps an `[Unreleased]` heading above the current version's entry."""
     text = CHANGELOG.read_text(encoding="utf-8")
     matches = list(_ALL_HEADING_RE.finditer(text))
     unreleased = next((m for m in matches if m.group("version") == "Unreleased"), None)
     assert unreleased is not None, "CHANGELOG.md has no '## [Unreleased]' heading."
-    start = unreleased.end()
-    later = [m for m in matches if m.start() > unreleased.start()]
-    end = later[0].start() if later else len(text)
-    section = text[start:end]
-    assert not section.strip(), (
-        "CHANGELOG.md's '## [Unreleased]' section is not empty after the "
-        "C18 fold; either fold its content into the current version or "
-        "confirm it belongs to genuinely new, unfolded work."
+    assert matches[0] is unreleased, (
+        "'## [Unreleased]' must be the first entry, above every released version."
+    )
+
+
+def test_unreleased_strands_nothing_from_the_current_version() -> None:
+    """A fold into a release must not leave a copy behind under `[Unreleased]`.
+
+    `C18` folded every `[Unreleased]` change into its release. Content under
+    `[Unreleased]` is normal between releases (new, unfolded work), so the
+    section need not be empty; but no entry of it may repeat an entry of the
+    current version, which is what a half-done fold leaves.
+    """
+    text = CHANGELOG.read_text(encoding="utf-8")
+    matches = list(_ALL_HEADING_RE.finditer(text))
+    unreleased = next((m for m in matches if m.group("version") == "Unreleased"), None)
+    current = next((m for m in matches if m.group("version") == __version__), None)
+    assert unreleased is not None, "CHANGELOG.md has no '## [Unreleased]' heading."
+    assert current is not None, (
+        f"CHANGELOG.md has no '## [{__version__}]' heading to compare with."
+    )
+    stranded = _entries(_section(text, matches, unreleased)) & _entries(
+        _section(text, matches, current)
+    )
+    assert not stranded, (
+        f"CHANGELOG.md's '## [Unreleased]' repeats entries of '## [{__version__}]'; "
+        f"the fold left them stranded: {sorted(stranded)}"
     )
