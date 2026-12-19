@@ -86,6 +86,8 @@ jinja2==3.1.6
     # via -r promt_engine_service/requirements_base.txt
 librt==0.15.0
     # via mypy
+lizard==1.26.1
+    # via -r promt_engine_service/requirements_dev.txt
 mako==1.4.1
     # via alembic
 markdown-it-py==4.2.0
@@ -107,7 +109,9 @@ packaging==26.3
     #   pytest
     #   wheel
 pathspec==1.1.1
-    # via mypy
+    # via
+    #   lizard
+    #   mypy
 pluggy==1.6.0
     # via
     #   pytest
@@ -139,6 +143,7 @@ pydantic-settings==2.15.0
     #   auth-sdk-m8
 pygments==2.20.0
     # via
+    #   lizard
     #   pytest
     #   rich
 pyjwt==2.13.0
