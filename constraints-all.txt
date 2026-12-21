@@ -29,7 +29,7 @@ bcrypt==5.0.0
     # via -r promt_engine_service/requirements_base.txt
 build==1.5.0
     # via -r promt_engine_service/requirements_dev.txt
-certifi==2026.7.22
+certifi==2026.10.18
     # via
     #   httpcore
     #   httpx
@@ -47,7 +47,7 @@ cryptography==50.0.0
     #   google-auth
 debugpy==1.8.21
     # via -r promt_engine_service/requirements_dev.txt
-dnspython==2.8.0
+dnspython==2.9.2
     # via email-validator
 email-validator==2.3.0
     # via
@@ -122,7 +122,7 @@ prometheus-client==0.26.0
     #   auth-sdk-m8
 psycopg2-binary==2.9.12
     # via fastapi-m8
-pyasn1==0.6.4
+pyasn1==0.6.5
     # via pyasn1-modules
 pyasn1-modules==0.4.2
     # via google-auth
@@ -146,7 +146,7 @@ pygments==2.20.0
     #   lizard
     #   pytest
     #   rich
-pyjwt==2.13.0
+pyjwt==2.15.1
     # via auth-sdk-m8
 pymysql==1.2.0
     # via fastapi-m8

@@ -6,6 +6,10 @@ All notable changes to prompt-engine-m8 are documented here.
 
 ### Changed
 
+- **Dependencies**: `constraints.txt` and `constraints-all.txt` move past
+  published advisories to the versions the shipped lock already pins: pyjwt
+  2.15.1 (was 2.13.0), certifi 2026.10.18, dnspython 2.9.2 and pyasn1 0.6.5.
+  The image is unaffected: `requirements_prod.lock` already pinned them.
 - **Compose**: `dev_prompt_engine_m8` pins `tepochtli/fa-auth-m8:2.5.2`,
   published and read back 2026-12-17. It carries `D-X13-3`
   ([fa-auth-m8#161](https://github.com/mano8/fa-auth-m8/issues/161)): a

@@ -23,7 +23,7 @@ auth-sdk-m8[config,events,fastapi,observability,security]==3.4.1
     # via fastapi-m8
 bcrypt==5.0.0
     # via -r promt_engine_service/requirements_base.txt
-certifi==2026.7.22
+certifi==2026.10.18
     # via
     #   httpcore
     #   httpx
@@ -35,7 +35,7 @@ cryptography==50.0.0
     # via
     #   auth-sdk-m8
     #   google-auth
-dnspython==2.8.0
+dnspython==2.9.2
     # via email-validator
 email-validator==2.3.0
     # via
@@ -84,7 +84,7 @@ prometheus-client==0.26.0
     #   auth-sdk-m8
 psycopg2-binary==2.9.12
     # via fastapi-m8
-pyasn1==0.6.4
+pyasn1==0.6.5
     # via pyasn1-modules
 pyasn1-modules==0.4.2
     # via google-auth
@@ -103,7 +103,7 @@ pydantic-settings==2.15.0
     # via
     #   -r promt_engine_service/requirements_base.txt
     #   auth-sdk-m8
-pyjwt==2.13.0
+pyjwt==2.15.1
     # via auth-sdk-m8
 pymysql==1.2.0
     # via fastapi-m8
